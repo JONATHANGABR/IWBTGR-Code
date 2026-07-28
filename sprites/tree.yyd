@@ -469,3 +469,12 @@
 			|sprGuyTooth
 			|sprGuyBlood
 		|sprUnit
++GILL
+	|sprGill
+	|sprGillHitbox
+	|sprGillFireball
+	|sprGillIceShard
+	|sprGillIcePillar
+	|sprGillMeteor
+	|sprGillParticle
+	|sprGillSeraphicWave

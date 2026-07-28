@@ -498,3 +498,17 @@
 	|CreditsTree
 	|CreditsMountain
 	|UnlockPrompt
++GILL
+	|Gill
+	|GillHitbox
+	|GillHUD
+	|GillTPInit
+	|GillTPEnd
+	|GillFireball
+	|GillIceShard
+	|GillIcePillar
+	|GillMeteor
+	|GillMeteorWarn
+	|GillSeraphicWave
+	|GillParticle
+	|GillOrb
