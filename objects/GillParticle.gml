@@ -7,7 +7,9 @@ applies_to=self
 // Particula generica do Gill.
 // O spawner define: image_blend (cor), hspeed, vspeed, gravity, e o resto.
 image_speed=0
-sprite_index=sprGillParticle
+// === SPRITE DA PARTICULA (substitua pelo seu) ===
+// Particula pequena; a cor vem do codigo (image_blend).
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite de particula
 image_xscale=random_range(0.5,1.6)
 image_yscale=image_xscale
 image_angle=random(360)

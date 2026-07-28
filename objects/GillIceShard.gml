@@ -7,7 +7,8 @@ applies_to=self
 // ICE SHARD / CRYOKINESIS - fragmento de gelo do Gill.
 // Pode ser lancado reto ou cair do ceu (rain).
 image_speed=0.2
-sprite_index=sprGillIceShard
+// === SPRITE DO FRAGMENTO DE GELO (substitua pelo seu) ===
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite de gelo
 image_angle=random(360)
 nonstick=1
 depth=-2

@@ -7,7 +7,9 @@ applies_to=self
 // HITBOX do Gill - regiao do corpo que recebe tiros do jogador.
 // Invisivel (so mascara). Segue o Gill e repassa o dano.
 image_speed=0
-sprite_index=sprGillHitbox
+// === MASCARA DE COLISAO DO CORPO (substitua pela sua) ===
+// Sprite invisivel do tamanho do corpo do Gill. Ex.: sprite_index=sprSeuGillMask
+sprite_index=spr1x1   // placeholder generico - troque pela sua mascara
 visible=0
 solid=0
 depth=0

@@ -11,7 +11,9 @@ applies_to=self
 //         5 seraphic -> 6 queda/ressurreicao -> FINAL (ira divina)
 // =====================================================================
 image_speed=0
-sprite_index=sprGill
+// === SPRITE DO CORPO DO GILL (substitua pelo seu) ===
+// Esperado ~64x96, origem na base-centro (ex.: 32,96). Ex.: sprite_index=sprSeuGill
+sprite_index=spr1x1   // placeholder generico - troque pelo seu sprite
 nonstick=true
 
 // --- escala do corpo (ajuste ao colocar o sprite real do Gill) ---

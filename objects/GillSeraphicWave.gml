@@ -8,7 +8,11 @@ applies_to=self
 // E uma barra retangular (largura/altura definidas via image_xscale/yscale).
 // Perigosa no contato. O spawner cria pares (acima/abaixo) deixando uma fresta segura.
 image_speed=0
-sprite_index=sprGillSeraphicWave
+// === SPRITE DA ONDA DO SERAPHIC WING (substitua pelo seu) ===
+// IMPORTANTE: o codigo escala esse sprite em tempo real assumindo ~8x8 com
+// origem no centro (4,4). Se o seu tiver outro tamanho, ajuste os
+// image_xscale/image_yscale em Gill.gml (estado seraphic_fire).
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite da onda
 image_blend=c_white
 nonstick=1
 depth=-2

@@ -7,7 +7,9 @@ applies_to=self
 // ICE PILLAR - erupcao de gelo do chao (CRYOKINESIS).
 // Fases: warn (telegrafo) -> rise (sobe) -> active (perigoso) -> fade.
 image_speed=0
-sprite_index=sprGillIcePillar
+// === SPRITE DO PILAR DE GELO (substitua pelo seu) ===
+// Esperado ~48x80, origem base-centro (ex.: 24,80). Cresce de baixo p/ cima.
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite de pilar de gelo
 nonstick=1
 depth=-2
 state="warn"

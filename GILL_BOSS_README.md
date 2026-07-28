@@ -5,10 +5,12 @@ metade **fogo (vermelho)** / metade **gelo (azul)**, HUD cinematográfico, falas
 teleporte (`TP Init` / `TP End`), todos os poderes, queda + **ressurreição**
 (uma vez) e uma **fase final** agressiva.
 
-> Você disse que vai adicionar os sprites. Este doc explica **exatamente** quais
-> sprites substituir, como nomear os frames e onde mexer para ajustar dificuldade.
-> O código já está 100% funcional com **sprites placeholder** (quadrados coloridos)
-> — o projeto abre e o boss já é jogável.
+> Você disse que vai adicionar os sprites (com **nomes próprios**), então eu
+> **removi todos os sprites placeholder** que havia gerado. O código aponta tudo
+> para `spr1x1` (sprite genérico invisível) com um comentário
+> `// === SPRITE ... (substitua pelo seu) ===` marcando exatamente onde plugar o
+> seu. Assim **o projeto compila sem erro** e você só troca cada `sprite_index`
+> pelo seu sprite. Veja a seção 3.
 
 ---
 
@@ -49,32 +51,48 @@ som existir — **não dá crash** se faltar), `cdBase`, `gillTPChance`,
 
 ---
 
-## 3. Sprites para você substituir (pasta `sprites/`)
+## 3. Sprites — VOCÊ adiciona (os placeholders foram removidos)
 
-Cada sprite é uma **pasta** com `0.png`, `1.png`, ... (frames) + um `sprite.txt`.
-Para colocar sua arte: **substitua os PNGs** mantendo os nomes `0.png`, `1.png`, ...
-e ajuste o `frames=N` no `sprite.txt` para o número de frames.
+Os sprites placeholder que o agente gerou foram **removidos**, para você colocar
+os seus com **nomes próprios** sem conflito. Todo o código referencia sprites via
+`spr1x1` (placeholder genérico) + um comentário `// === SPRITE ... (substitua pelo
+seu) ===` indicando o ponto exato de plugar o seu.
 
-| Sprite | Tamanho (px) | Origem (x,y) | O que é |
-|---|---|---|---|
-| `sprGill` | 64×96 | **(32, 96)** base-centro | O corpo do Gill (vermelho/azul). **O mais importante.** |
-| `sprGillHitbox` | 80×150 | (40, 150) base-centro | Máscara de colisão do corpo (invisível). Ajuste ao tamanho real do Gill. |
-| `sprGillFireball` | 28×28 | (14, 14) centro | Bola de fogo. |
-| `sprGillIceShard` | 24×28 | (12, 14) | Fragmento de gelo. |
-| `sprGillIcePillar` | 48×80 | **(24, 80)** base-centro | Pilar de gelo (cresce de baixo p/ cima). |
-| `sprGillMeteor` | 44×44 | (22, 22) centro | Meteoro. |
-| `sprGillParticle` | 10×10 | (5, 5) centro | Partícula (cor vem do código). |
-| `sprGillSeraphicWave` | 8×8 | (4, 4) centro | Caixa da onda do Seraphic (é escalada em tempo real). |
+**Como adicionar o seu sprite (passo a passo):**
 
-**Dicas de arte:**
-- O `Gill` usa uma escala `gScale` (padrão `1.8`). Se seu sprite tiver tamanho
-  diferente, basta mudar `gScale` no topo do `Create` do `Gill` — o Gill, a
-  hitbox e o contato são todos proporcionais a ela.
-- A **origem base-centro** do `sprGill` e do `sprGillIcePillar` é importante para
-  eles ficarem apoiados no chão. Mantenha a origem na base.
-- Quer animar o Gill (idle/ataque/dano)? Hoje o corpo usa `image_speed=0` (frame
-  fixo). Você pode adicionar frames no `sprGill` e ligar `image_speed` no `Create`,
-  ou quebrar em vários sprites e trocar `sprite_index` por estado.
+1. Crie a pasta em `sprites/` com o nome que quiser, ex.: `sprites/sprMeuGill/`
+   contendo `0.png`, `1.png`, … (frames) + um `sprite.txt` (veja um exemplo em
+   qualquer `sprites/spr*/sprite.txt` do projeto: `frames=`, `origin_x/y`, bbox…).
+2. **Registre** o sprite adicionando o nome em **uma nova linha** no final de
+   `sprites/index.yyd` e em `sprites/tree.yyd` (ex.: `|sprMeuGill` na raiz, ou
+   dentro de uma pasta `+GILL`). A posição/linha vira o ID do recurso.
+3. No objeto correspondente (tabela abaixo), troque a linha
+   `sprite_index=spr1x1   // placeholder` por `sprite_index=seu_sprite`, e ajuste
+   a `sprite=` no `.txt` do objeto para o mesmo nome.
+
+| Objeto (onde plugar) | O que é | Tamanho / origem sugeridos |
+|---|---|---|
+| `Gill` (`Gill.gml` Create) | corpo do Gill (vermelho/azul) | ~64×96, origem **base-centro (32,96)** |
+| `GillHitbox` | máscara de colisão do corpo (invisível) | do tamanho do corpo, origem base-centro |
+| `GillFireball` | bola de fogo | ~28×28, centro |
+| `GillIceShard` | fragmento de gelo | ~24×28, centro |
+| `GillIcePillar` | pilar de gelo (erupe do chão) | ~48×80, origem **base-centro (24,80)** |
+| `GillMeteor` | meteoro | ~44×44, centro |
+| `GillParticle` | partícula (cor via código) | ~10×10, centro |
+| `GillSeraphicWave` | onda do Seraphic Wing | **~8×8, centro (4,4)** — é escalada em tempo real |
+
+**Dicas:**
+- O corpo do Gill usa a escala `gScale` (padrão `1.8`). Se seu sprite tiver tamanho
+  diferente, ajuste `gScale` no topo do `Create` do `Gill` — Gill, hitbox e contato
+  são proporcionais a ela.
+- A **origem base-centro** do corpo e do pilar de gelo é importante para ficarem
+  apoiados no chão. Mantenha a origem na base.
+- O `GillSeraphicWave` é escalado em tempo real assumindo ~8×8. Se usar outro
+  tamanho, ajuste os `image_xscale`/`image_yscale` no estado `seraphic_fire`
+  (`Gill.gml`).
+- Quer animar o Gill (idle/ataque/dano)? Hoje o corpo usa `image_speed=0`. Você
+  pode adicionar frames e ligar `image_speed`, ou quebrar em vários sprites e
+  trocar `sprite_index` por estado.
 
 ---
 

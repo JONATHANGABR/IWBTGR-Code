@@ -7,7 +7,8 @@ applies_to=self
 // METEOR - meteoro de energia que cai do ceu (METEOR STRIKE).
 // Perigoso no contato. Ao atingir o chao, explode (area + shake + flash).
 image_speed=0
-sprite_index=sprGillMeteor
+// === SPRITE DO METEORO (substitua pelo seu) ===
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite de meteoro
 image_angle=random(360)
 nonstick=1
 depth=-3

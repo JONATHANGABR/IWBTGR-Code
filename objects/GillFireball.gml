@@ -7,7 +7,8 @@ applies_to=self
 // FIREBALL / PYROKINESIS - projetil de fogo do Gill.
 // O spawner define direction + speed (ou hspeed/vspeed).
 image_speed=0.4
-sprite_index=sprGillFireball
+// === SPRITE DA BOLA DE FOGO (substitua pelo seu) ===
+sprite_index=spr1x1   // placeholder - troque pelo seu sprite de fireball
 image_angle=random(360)
 nonstick=1
 depth=-2
