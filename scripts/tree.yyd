@@ -155,3 +155,10 @@
 |room_end
 |menuchartogamechar
 |bullet_number
++GILL
+	|gill_snd
+	|gill_sndp
+	|cdBase
+	|gillTPChance
+	|gillPickAttack
+	|gillRunAction

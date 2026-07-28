@@ -1326,3 +1326,16 @@ TitleClearBoshy
 TitleClearOwata
 TitleClearVic
 NatsuPainting
+Gill
+GillHitbox
+GillHUD
+GillTPInit
+GillTPEnd
+GillFireball
+GillIceShard
+GillIcePillar
+GillMeteor
+GillMeteorWarn
+GillSeraphicWave
+GillParticle
+GillOrb

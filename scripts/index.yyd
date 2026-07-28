@@ -274,3 +274,9 @@ play_sound_pitch
 menuchartogamechar
 bullet_number
 input_init
+gill_snd
+gill_sndp
+cdBase
+gillTPChance
+gillPickAttack
+gillRunAction
